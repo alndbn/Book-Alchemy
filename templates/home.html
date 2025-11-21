@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My library</title>
+</head>
+<body>
+    <h1>My library</h1>
+
+    {% if message %}
+        <p style="color: green;">{{ message }}</p>
+    {% endif %}
+
+    <p>
+        <a href="{{ url_for('add_author') }}">Add author</a> |
+        <a href="{{ url_for('add_book') }}">Add book</a>
+    </p>
+
+    <h2>Order</h2>
+    <p>
+        <a href="{{ url_for('home', sort='title') }}">Title</a> |
+        <a href="{{ url_for('home', sort='author') }}">Author</a>
+    </p>
+
+
+    <form method="get" action="{{ url_for('home') }}">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by title..."
+            value="{{ search_term or '' }}"
+        >
+        <button type="submit">Search</button>
+    </form>
+
+    {% if search_term %}
+        <p>Suchergebnisse für: <strong>{{ search_term }}</strong></p>
+    {% endif %}
+
+    {% if no_results %}
+        <p>No books matched your search.</p>
+    {% endif %}
+
+        {% if books %}
+        <ul>
+            {% for book in books %}
+                <li>
+                    <strong>{{ book.title }}</strong>
+                    von {{ book.author.name }} ({{ book.publication_year }})<br>
+
+                    {% set cover_url = "https://covers.openlibrary.org/b/isbn/" + book.isbn + "-M.jpg" %}
+                    <img src="{{ cover_url }}" alt="Cover of {{ book.title }}">
+
+                    <form action="{{ url_for('delete_book', book_id=book.id) }}" method="post" style="margin-top: 0.5rem;">
+                        <button type="submit">Delete book</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    {% elif search_term %}
+        <p>No books matched your search.</p>
+    {% else %}
+        <p>No books in library.</p>
+    {% endif %}
+
+</body>
+</html>

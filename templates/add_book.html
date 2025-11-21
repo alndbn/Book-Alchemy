@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add book</title>
+</head>
+<body>
+    <h1>Add a new book</h1>
+
+    {% if success_message %}
+        <p style="color: green;">{{ success_message }}</p>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('add_book') }}">
+        <div>
+            <label for="title">Title:</label>
+            <input type="text" id="title" name="title" required>
+        </div>
+
+        <div>
+            <label for="isbn">ISBN:</label>
+            <input type="text" id="isbn" name="isbn" required>
+        </div>
+
+        <div>
+            <label for="publication_year">Publication year:</label>
+            <input type="number" id="publication_year" name="publication_year">
+        </div>
+
+        <div>
+            <label for="author_id">Author:</label>
+            <select id="author_id" name="author_id" required>
+                <option value="">-- Please select author --</option>
+                {% for author in authors %}
+                    <option value="{{ author.id }}">{{ author.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit">Safe book</button>
+    </form>
+
+    <p><a href="{{ url_for('home') }}">Back to homepage</a></p>
+</body>
+</html>

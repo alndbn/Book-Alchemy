@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add author</title>
+</head>
+<body>
+    <h1>Add new author</h1>
+    {% if error_message %}
+    <p style="color: red;">{{ error_message }}</p>
+    {% endif %}
+
+    {% if success_message %}
+    <p style="color: green;">{{ success_message }}</p>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('add_author') }}">
+        <div>
+            <label for="name">Author name:</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+
+        <div>
+            <label for="birth_date">Date of birth:</label>
+            <input type="date" id="birth_date" name="birth_date">
+        </div>
+
+        <div>
+            <label for="date_of_death">Date of death:</label>
+            <input type="date" id="date_of_death" name="date_of_death">
+        </div>
+
+        <button type="submit">Safe author</button>
+    </form>
+
+    <p><a href="{{ url_for('home') }}">Back to homepage</a></p>
+</body>
+</html>
